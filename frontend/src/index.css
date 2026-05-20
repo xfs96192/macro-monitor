@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #fafafa;
+    color: #111;
+    margin: 0;
+  }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+}

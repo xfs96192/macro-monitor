@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+data/output/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+*.egg-info/
+.gstack/
+
+# 凭证 / 本地配置
+.env
+.env.local
+
+# 编辑器
+.vscode/
+.idea/

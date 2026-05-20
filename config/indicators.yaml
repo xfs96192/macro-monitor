@@ -1,0 +1,272 @@
+# 宏观指标元数据
+# direction: positive(高=好,绿) | negative(高=差,红) | bipolar(偏离中性=差)
+macro:
+  - id: GDP_nominal
+    name: "GDP:现价当季同比"
+    group: "经济总量"
+    code: "EMM01526652"
+    frequency: "Q"
+    direction: positive
+    unit: "%"
+  - id: GDP_real
+    name: "GDP:不变价当季同比"
+    group: "经济总量"
+    code: "EMM00000012"
+    frequency: "Q"
+    direction: positive
+    unit: "%"
+  - id: PMI
+    name: "PMI"
+    group: "经济总量"
+    code: "EMM00121996"
+    frequency: "M"
+    direction: positive
+    unit: ""
+  - id: retail_sales
+    name: "社会消费品零售总额当月同比"
+    group: "消费"
+    code: "EMI00135328"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: property_sales
+    name: "商品房销售额累计同比"
+    group: "投资-地产"
+    code: "EMI00120312"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: housing_starts
+    name: "房屋新开工面积累计同比"
+    group: "投资-地产"
+    code: "EMI00120290"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: housing_completion
+    name: "房屋竣工面积累计同比"
+    group: "投资-地产"
+    code: "EMI00120294"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: property_invest
+    name: "房地产开发投资完成额累计同比"
+    group: "投资-地产"
+    code: "EMM00039176"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: infra_invest
+    name: "基础设施建设投资额同比"
+    group: "投资-基建"
+    code: "EMM01374416"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: industrial_output
+    name: "工业增加值当月同比"
+    group: "投资-制造业"
+    code: "EMM00008445"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: industrial_profit
+    name: "工业企业利润总额当月同比"
+    group: "投资-制造业"
+    code: "EMM00167491"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: import_yoy
+    name: "进口金额当月同比"
+    group: "进出口"
+    code: "EMM00053082"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: export_yoy
+    name: "出口金额当月同比"
+    group: "进出口"
+    code: "EMM00053058"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: CPI
+    name: "CPI:当月同比"
+    group: "通胀"
+    code: "EMM00072301"
+    frequency: "M"
+    direction: bipolar
+    unit: "%"
+    bipolar_center: 2.0
+  - id: PPI
+    name: "PPI:全部工业品当月同比"
+    group: "通胀"
+    code: "EMM00073348"
+    frequency: "M"
+    direction: bipolar
+    unit: "%"
+    bipolar_center: 0.0
+  - id: TSF_yoy
+    name: "社融存量同比"
+    group: "流动性"
+    code: "EMM00088684"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: M2_yoy
+    name: "M2同比"
+    group: "流动性"
+    code: "EMM00087086"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: M1_yoy
+    name: "M1同比"
+    group: "流动性"
+    code: "EMM00087084"
+    frequency: "M"
+    direction: positive
+    unit: "%"
+  - id: M2_minus_TSF
+    name: "M2-社融剪刀差"
+    group: "流动性"
+    derived_from: ["M2_yoy", "TSF_yoy"]
+    frequency: "M"
+    direction: bipolar
+    unit: "%"
+    bipolar_center: 0.0
+  - id: M2_minus_M1
+    name: "M2-M1剪刀差"
+    group: "流动性"
+    derived_from: ["M2_yoy", "M1_yoy"]
+    frequency: "M"
+    direction: bipolar
+    unit: "%"
+    bipolar_center: 0.0
+  - id: US_EFFR
+    name: "美国:有效联邦基金利率"
+    group: "海外"
+    code: "EMG00001299"
+    frequency: "D"
+    direction: bipolar
+    unit: "%"
+    bipolar_center: 2.5
+  - id: US_CPI
+    name: "美国:CPI当月同比"
+    group: "海外"
+    code: "EMG00000733"
+    frequency: "M"
+    direction: negative
+    unit: "%"
+  - id: US_PPI
+    name: "美国:PPI最终需求季调"
+    group: "海外"
+    code: "EMG00177842"
+    frequency: "M"
+    direction: bipolar
+    unit: ""
+    bipolar_center: 140
+  - id: US_nonfarm
+    name: "美国:新增非农就业季调"
+    group: "海外"
+    code: "EMG00152118"
+    frequency: "M"
+    direction: positive
+    unit: "千人"
+  - id: US_ISM_new_orders
+    name: "美国:ISM制造业PMI新订单"
+    group: "海外"
+    code: "EMG00002793"
+    frequency: "M"
+    direction: positive
+    unit: ""
+  - id: EU_PMI
+    name: "欧元区:制造业PMI"
+    group: "海外"
+    code: "EMG00008490"
+    frequency: "M"
+    direction: positive
+    unit: ""
+
+# 市场标的元数据
+markets:
+  - id: Y10
+    name: "10Y国债"
+    group: "国债收益率"
+    code: "E1000180"
+    source: "edb"
+    unit: "%"
+  - id: Y1
+    name: "1Y国债"
+    group: "国债收益率"
+    code: "E1000172"
+    source: "edb"
+    unit: "%"
+  - id: TermSpread
+    name: "期限利差(10Y-1Y)"
+    group: "国债收益率"
+    derived_from: ["Y10", "Y1"]
+    unit: "%"
+  - id: MTN_AAA_3Y
+    name: "AAA中票 3Y"
+    group: "信用债"
+    code: "E1000590"
+    source: "edb"
+    unit: "%"
+  - id: CityInv_AAplus_3Y
+    name: "AA+城投 3Y"
+    group: "信用债"
+    code: "E1702579"
+    source: "edb"
+    unit: "%"
+  - id: NCD_AAA_1Y
+    name: "同业存单AAA 1Y"
+    group: "信用债"
+    code: "E1706149"
+    source: "edb"
+    unit: "%"
+  - id: HS300
+    name: "沪深300"
+    group: "股指"
+    code: "000300.SH"
+    source: "csd"
+    unit: ""
+  - id: ZZ500
+    name: "中证500"
+    group: "股指"
+    code: "000905.SH"
+    source: "csd"
+    unit: ""
+  - id: CYB
+    name: "创业板指"
+    group: "股指"
+    code: "399006.SZ"
+    source: "csd"
+    unit: ""
+  - id: WindAllA
+    name: "万得全A"
+    group: "股指"
+    code: "800000.EI"
+    source: "csd"
+    unit: ""
+  # DR007 / LPR_1Y 暂未找到稳定 iChoice 代码，后续补
+  - id: SHIBOR_3M
+    name: "SHIBOR 3M"
+    group: "资金利率"
+    code: "Shibor3M.IR"
+    source: "csd"
+    unit: "%"
+  - id: MLF_1Y
+    name: "MLF 1Y"
+    group: "政策利率"
+    code: "EMM00650875"
+    source: "edb"
+    unit: "%"
+
+settings:
+  start_date: "2015-01-01"
+  rolling_window_months: 24
+  leadlag_max_months: 12
+  zscore_window_years: 5
